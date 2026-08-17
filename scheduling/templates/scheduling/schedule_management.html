@@ -1,0 +1,634 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Schedule Management | Prime Cut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        .management-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #ffffff;
+        }
+
+        .management-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 65px 0 100px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 28px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        .page-heading {
+            margin-bottom: 40px;
+        }
+
+        .page-heading-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 12px;
+            font-size: 48px;
+            letter-spacing: -1.5px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            max-width: 700px;
+            color: #808080;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .messages-container {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 7px;
+            color: #ddd;
+        }
+
+        .top-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .add-button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #fff;
+            color: #000;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .add-button:hover {
+            background: #d5d5d5;
+            transform: translateY(-1px);
+        }
+
+        .schedule-table-wrapper {
+            overflow-x: auto;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .schedule-table th {
+            padding: 16px 18px;
+            background: #101010;
+            border-bottom: 1px solid #292929;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .schedule-table td {
+            padding: 18px;
+            border-bottom: 1px solid #242424;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-table tbody tr {
+            transition: 0.2s ease;
+        }
+
+        .schedule-table tbody tr:hover {
+            background: #191919;
+        }
+
+        .barber-name {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .date {
+            color: #bbb;
+        }
+
+        .time {
+            color: #aaa;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-available {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .status-unavailable {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 7px 11px;
+            background: transparent;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: #ddd;
+            text-decoration: none;
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .action-button:hover {
+            background: #222;
+            border-color: #555;
+        }
+
+        .action-button.danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .action-button.success:hover {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: #22c55e;
+            color: #22c55e;
+        }
+
+        .empty-state {
+            padding: 70px 25px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            font-size: 23px;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .empty-state p {
+            margin: 0 0 22px;
+            color: #777;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+
+            .management-container {
+                width: 92%;
+                padding-top: 45px;
+            }
+
+            .page-heading h1 {
+                font-size: 36px;
+            }
+
+            .top-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .add-button {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="management-page">
+
+
+    <nav class="navbar">
+
+        <div class="container nav-content">
+
+            <a
+                href="{% url 'home' %}"
+                class="logo"
+            >
+                PRIME<span>CUT</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="{% url 'dashboard' %}">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'appointment_management' %}">
+                        Appointments
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'barber_management' %}">
+                        Barbers
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'service_management' %}">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'schedule_management' %}">
+                        Schedules
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <main class="management-container">
+
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="back-link"
+        >
+            ← Back to Dashboard
+        </a>
+
+
+        <div class="page-heading">
+
+            <span class="page-heading-label">
+                Prime Cut Administration
+            </span>
+
+            <h1>
+                Schedule Management
+            </h1>
+
+            <p>
+                Manage barber working hours and appointment
+                availability from one place.
+            </p>
+
+        </div>
+
+
+        {% if messages %}
+
+            <div class="messages-container">
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="top-section">
+
+            <h2 class="section-title">
+                Barber Schedules
+            </h2>
+
+            <a
+                href="{% url 'add_schedule' %}"
+                class="add-button"
+            >
+                + Add Schedule
+            </a>
+
+        </div>
+
+
+        {% if schedules %}
+
+            <div class="schedule-table-wrapper">
+
+                <table class="schedule-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Barber
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Start Time
+                            </th>
+
+                            <th>
+                                End Time
+                            </th>
+
+                            <th>
+                                Availability
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for schedule in schedules %}
+
+                            <tr>
+
+                                <td>
+
+                                    <span class="barber-name">
+                                        {{ schedule.barber.name }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="date">
+                                        {{ schedule.date|date:"D, d M Y" }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="time">
+                                        {{ schedule.start_time|time:"h:i A" }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="time">
+                                        {{ schedule.end_time|time:"h:i A" }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if schedule.is_available %}
+
+                                        <span class="status status-available">
+                                            Available
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status status-unavailable">
+                                            Unavailable
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="actions">
+
+
+                                        <a
+                                            href="{% url 'edit_schedule' schedule.id %}"
+                                            class="action-button"
+                                        >
+                                            Edit
+                                        </a>
+
+
+                                        <a
+                                            href="{% url 'toggle_schedule_availability' schedule.id %}"
+                                            class="action-button {% if not schedule.is_available %}success{% endif %}"
+                                        >
+
+                                            {% if schedule.is_available %}
+                                                Disable
+                                            {% else %}
+                                                Enable
+                                            {% endif %}
+
+                                        </a>
+
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'delete_schedule' schedule.id %}"
+                                            style="display:inline;"
+                                            onsubmit="return confirm('Are you sure you want to delete this schedule?');"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="action-button danger"
+                                            >
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🕒
+                </div>
+
+                <h2>
+                    No Schedules Yet
+                </h2>
+
+                <p>
+                    You have not created any barber schedules.
+                    Add a schedule to make appointment times
+                    available to customers.
+                </p>
+
+                <a
+                    href="{% url 'add_schedule' %}"
+                    class="add-button"
+                >
+                    + Add First Schedule
+                </a>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 Prime Cut Barbershop.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>
+

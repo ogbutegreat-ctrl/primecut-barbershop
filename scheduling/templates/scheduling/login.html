@@ -1,0 +1,519 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | Prime Cut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        /* =====================================
+           LOGIN PAGE
+        ===================================== */
+
+        .login-page {
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #242424 0%,
+                    #0b0b0b 55%,
+                    #060606 100%
+                );
+
+        }
+
+
+        /* =====================================
+           LOGIN CARD
+        ===================================== */
+
+        .login-card {
+
+            width: 100%;
+            max-width: 460px;
+
+            padding: 45px;
+
+            background: #141414;
+
+            border: 1px solid #292929;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.55);
+
+        }
+
+
+        /* =====================================
+           BRAND
+        ===================================== */
+
+        .login-logo {
+
+            display: block;
+
+            margin-bottom: 40px;
+
+            color: #ffffff;
+
+            text-align: center;
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+            text-decoration: none;
+
+        }
+
+
+        .login-logo span {
+
+            color: #bdbdbd;
+
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .login-heading {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .login-label {
+
+            display: block;
+
+            margin-bottom: 12px;
+
+            color: #777777;
+
+            font-size: 11px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .login-heading h1 {
+
+            margin: 0 0 10px;
+
+            color: #ffffff;
+
+            font-size: 36px;
+
+            letter-spacing: -1px;
+
+        }
+
+
+        .login-heading p {
+
+            margin: 0;
+
+            color: #777777;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================
+           MESSAGES
+        ===================================== */
+
+        .login-message {
+
+            padding: 13px 15px;
+
+            margin-bottom: 20px;
+
+            background: #241515;
+
+            border: 1px solid #432525;
+
+            border-radius: 6px;
+
+            color: #e8a0a0;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================
+           FORM
+        ===================================== */
+
+        .login-form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .login-form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #cccccc;
+
+            font-size: 13px;
+
+        }
+
+
+        .login-form-group input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            background: #0c0c0c;
+
+            border: 1px solid #303030;
+
+            border-radius: 6px;
+
+            color: #ffffff;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.2s ease;
+
+        }
+
+
+        .login-form-group input:focus {
+
+            border-color: #666666;
+
+            background: #101010;
+
+        }
+
+
+        /* =====================================
+           LOGIN BUTTON
+        ===================================== */
+
+        .login-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 5px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #ffffff;
+
+            color: #000000;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+        }
+
+
+        .login-button:hover {
+
+            background: #d4d4d4;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .login-footer {
+
+            margin-top: 28px;
+
+            padding-top: 22px;
+
+            border-top: 1px solid #292929;
+
+            text-align: center;
+
+            color: #777777;
+
+            font-size: 13px;
+
+        }
+
+
+        .login-footer a {
+
+            color: #ffffff;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+        }
+
+
+        .login-footer a:hover {
+
+            color: #bbbbbb;
+
+        }
+
+
+        /* =====================================
+           BACK HOME
+        ===================================== */
+
+        .login-back {
+
+            display: block;
+
+            margin-top: 22px;
+
+            color: #555555;
+
+            text-align: center;
+
+            font-size: 12px;
+
+            text-decoration: none;
+
+            transition: 0.2s ease;
+
+        }
+
+
+        .login-back:hover {
+
+            color: #ffffff;
+
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .login-card {
+
+                padding: 35px 25px;
+
+            }
+
+
+            .login-heading h1 {
+
+                font-size: 32px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="login-page">
+
+
+        <div class="login-card">
+
+
+            <!-- BRAND -->
+
+            <a
+                href="{% url 'home' %}"
+                class="login-logo"
+            >
+                PRIME<span>CUT</span>
+            </a>
+
+
+
+            <!-- HEADING -->
+
+            <div class="login-heading">
+
+                <span class="login-label">
+                    Prime Cut Barbershop
+                </span>
+
+                <h1>
+                    Welcome Back
+                </h1>
+
+                <p>
+                    Login to manage your appointments.
+                </p>
+
+            </div>
+
+
+
+            <!-- MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="login-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="login-form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="login-form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Login
+                </button>
+
+
+            </form>
+
+
+
+            <!-- REGISTER -->
+
+            <div class="login-footer">
+
+                Don't have an account?
+
+                <a href="{% url 'register' %}">
+                    Create Account
+                </a>
+
+            </div>
+
+
+
+            <!-- HOME -->
+
+            <a
+                href="{% url 'home' %}"
+                class="login-back"
+            >
+                ← Back to Home
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

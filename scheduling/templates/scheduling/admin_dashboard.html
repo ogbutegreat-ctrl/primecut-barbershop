@@ -1,0 +1,983 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Dashboard | Prime Cut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        /* =====================================
+           DASHBOARD
+        ===================================== */
+
+        .dashboard-page {
+            min-height: 100vh;
+            background: #080808;
+        }
+
+        .dashboard-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 0 100px;
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-label {
+            display: block;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header h1 {
+            margin: 0 0 10px;
+            font-size: 46px;
+            letter-spacing: -1px;
+        }
+
+        .dashboard-header p {
+            margin: 0;
+            color: #777;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-button {
+            display: inline-block;
+            padding: 11px 17px;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #ddd;
+            font-size: 13px;
+            transition: 0.2s ease;
+        }
+
+        .dashboard-button:hover {
+            border-color: #d4af37;
+            background: #171717;
+            color: #d4af37;
+        }
+
+
+        /* =====================================
+           STAT CARDS
+        ===================================== */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            padding: 24px;
+            transition: 0.25s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #444;
+            transform: translateY(-2px);
+        }
+
+        .stat-label {
+            display: block;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            display: block;
+            color: #fff;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .stat-description {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 12px;
+        }
+
+
+        /* =====================================
+           SECTION
+        ===================================== */
+
+        .dashboard-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .section-title a {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .section-title a:hover {
+            color: #d4af37;
+        }
+
+
+        /* =====================================
+           APPOINTMENT TABLE
+        ===================================== */
+
+        .dashboard-table-wrapper {
+            overflow-x: auto;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+        }
+
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .dashboard-table th {
+            padding: 16px 18px;
+            text-align: left;
+            color: #666;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #292929;
+        }
+
+        .dashboard-table td {
+            padding: 18px;
+            color: #ccc;
+            font-size: 13px;
+            border-bottom: 1px solid #202020;
+        }
+
+        .dashboard-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .dashboard-table tbody tr {
+            transition: 0.2s ease;
+        }
+
+        .dashboard-table tbody tr:hover {
+            background: #191919;
+        }
+
+        .customer-name {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .service-name {
+            color: #ddd;
+        }
+
+
+        /* =====================================
+           STATUS
+        ===================================== */
+
+        .dashboard-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .dashboard-status.pending {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+
+        .dashboard-status.confirmed {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .dashboard-status.completed {
+            background: rgba(59, 130, 246, 0.12);
+            color: #3b82f6;
+        }
+
+        .dashboard-status.cancelled {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+        }
+
+
+        /* =====================================
+           QUICK MANAGEMENT
+        ===================================== */
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .management-card {
+            display: block;
+            padding: 25px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            transition: 0.25s ease;
+            color: inherit;
+        }
+
+        .management-card:hover {
+            transform: translateY(-3px);
+            border-color: #d4af37;
+            background: #171717;
+        }
+
+        .management-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            font-size: 19px;
+        }
+
+        .management-card h3 {
+            margin: 0 0 7px;
+            font-size: 17px;
+            color: #fff;
+        }
+
+        .management-card p {
+            margin: 0;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+
+        /* =====================================
+           SUMMARY
+        ===================================== */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .summary-card {
+            padding: 22px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+        }
+
+        .summary-card span {
+            display: block;
+            color: #777;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .summary-card strong {
+            font-size: 28px;
+            color: #fff;
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 950px) {
+
+            .stats-grid,
+            .management-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .dashboard-header h1 {
+                font-size: 36px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .dashboard-container {
+                padding-top: 40px;
+            }
+
+            .stats-grid,
+            .management-grid,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <nav class="navbar">
+
+        <div class="container nav-content">
+
+            <a
+                href="{% url 'home' %}"
+                class="logo"
+            >
+                PRIME<span>CUT</span>
+            </a>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="{% url 'home' %}">
+                        Website
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'admin_dashboard' %}">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'appointment_management' %}">
+                        Appointments
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'barber_management' %}">
+                        Barbers
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'service_management' %}">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'schedule_management' %}">
+                        Schedules
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================
+         DASHBOARD
+    ====================================== -->
+
+    <main class="dashboard-container">
+
+
+        <!-- HEADER -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <span class="dashboard-label">
+                    Prime Cut Management
+                </span>
+
+                <h1>
+                    Admin Dashboard
+                </h1>
+
+                <p>
+                    Manage your barbershop and monitor
+                    customer appointments.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-actions">
+
+                <a
+                    href="{% url 'book_appointment' %}"
+                    class="dashboard-button"
+                >
+                    + New Booking
+                </a>
+
+                <a
+                    href="{% url 'schedule_management' %}"
+                    class="dashboard-button"
+                >
+                    Manage Schedules
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             MAIN STATISTICS
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Customers
+                    </span>
+
+                    <span class="stat-number">
+                        {{ customers_count }}
+                    </span>
+
+                    <span class="stat-description">
+                        Registered customers
+                    </span>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Barbers
+                    </span>
+
+                    <span class="stat-number">
+                        {{ barbers_count }}
+                    </span>
+
+                    <span class="stat-description">
+                        Active barbers
+                    </span>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Services
+                    </span>
+
+                    <span class="stat-number">
+                        {{ services_count }}
+                    </span>
+
+                    <span class="stat-description">
+                        Active services
+                    </span>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <span class="stat-label">
+                        Appointments
+                    </span>
+
+                    <span class="stat-number">
+                        {{ appointments_count }}
+                    </span>
+
+                    <span class="stat-description">
+                        All bookings
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             APPOINTMENT SUMMARY
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-title">
+
+                <h2>
+                    Appointment Overview
+                </h2>
+
+                <a href="{% url 'appointment_management' %}">
+                    Manage Appointments →
+                </a>
+
+            </div>
+
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Pending
+                    </span>
+
+                    <strong>
+                        {{ pending_count }}
+                    </strong>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Confirmed
+                    </span>
+
+                    <strong>
+                        {{ confirmed_count }}
+                    </strong>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <strong>
+                        {{ completed_count }}
+                    </strong>
+
+                </div>
+
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Cancelled
+                    </span>
+
+                    <strong>
+                        {{ cancelled_count }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             RECENT APPOINTMENTS
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-title">
+
+                <h2>
+                    Recent Appointments
+                </h2>
+
+                <a href="{% url 'appointment_management' %}">
+                    View All →
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-table-wrapper">
+
+
+                {% if recent_appointments %}
+
+                    <table class="dashboard-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Barber</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for appointment in recent_appointments %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <span class="customer-name">
+                                            {{ appointment.customer }}
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <span class="service-name">
+                                            {{ appointment.service.name }}
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+                                        {{ appointment.barber.name }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ appointment.appointment_date|date:"d M Y" }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ appointment.appointment_time|time:"h:i A" }}
+                                    </td>
+
+
+                                    <td>
+
+                                        {% if appointment.status == "Pending" %}
+
+                                            <span class="dashboard-status pending">
+                                                Pending
+                                            </span>
+
+                                        {% elif appointment.status == "Confirmed" %}
+
+                                            <span class="dashboard-status confirmed">
+                                                Confirmed
+                                            </span>
+
+                                        {% elif appointment.status == "Completed" %}
+
+                                            <span class="dashboard-status completed">
+                                                Completed
+                                            </span>
+
+                                        {% elif appointment.status == "Cancelled" %}
+
+                                            <span class="dashboard-status cancelled">
+                                                Cancelled
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="dashboard-status">
+                                                {{ appointment.status }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                {% else %}
+
+                    <div
+                        style="
+                            padding: 60px 20px;
+                            text-align: center;
+                            color: #777;
+                        "
+                    >
+
+                        No appointments have been booked yet.
+
+                    </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             QUICK MANAGEMENT
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-title">
+
+                <h2>
+                    Quick Management
+                </h2>
+
+            </div>
+
+
+            <div class="management-grid">
+
+
+                <!-- CUSTOMERS -->
+
+                <a
+                    href="/admin/scheduling/customer/"
+                    class="management-card"
+                >
+
+                    <div class="management-icon">
+                        👤
+                    </div>
+
+                    <h3>
+                        Customers
+                    </h3>
+
+                    <p>
+                        View and manage registered
+                        customer accounts.
+                    </p>
+
+                </a>
+
+
+
+                <!-- BARBERS -->
+
+                <a
+                    href="{% url 'barber_management' %}"
+                    class="management-card"
+                >
+
+                    <div class="management-icon">
+                        ✂
+                    </div>
+
+                    <h3>
+                        Barbers
+                    </h3>
+
+                    <p>
+                        Add barbers and manage their
+                        availability and specialization.
+                    </p>
+
+                </a>
+
+
+
+                <!-- SERVICES -->
+
+                <a
+                    href="{% url 'service_management' %}"
+                    class="management-card"
+                >
+
+                    <div class="management-icon">
+                        $
+                    </div>
+
+                    <h3>
+                        Services
+                    </h3>
+
+                    <p>
+                        Manage haircut services,
+                        prices and durations.
+                    </p>
+
+                </a>
+
+
+
+                <!-- SCHEDULES -->
+
+                <a
+                    href="{% url 'schedule_management' %}"
+                    class="management-card"
+                >
+
+                    <div class="management-icon">
+                        📅
+                    </div>
+
+                    <h3>
+                        Schedules
+                    </h3>
+
+                    <p>
+                        Create and manage barber
+                        working schedules.
+                    </p>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 Prime Cut Barbershop.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

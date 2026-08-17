@@ -1,0 +1,440 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Service | Prime Cut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        .edit-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #ffffff;
+        }
+
+        .edit-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 65px 0 100px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 12px;
+            font-size: 44px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #777;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .edit-card {
+            padding: 35px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            background: #0d0d0d;
+            border: 1px solid #303030;
+            border-radius: 6px;
+            color: #fff;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #555;
+        }
+
+        .form-group select option {
+            background: #141414;
+            color: #fff;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .save-button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #fff;
+            color: #000;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            background: #d5d5d5;
+        }
+
+        .cancel-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border: 1px solid #333;
+            border-radius: 6px;
+            background: transparent;
+            color: #ddd;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .cancel-button:hover {
+            background: #222;
+        }
+
+        .messages-container {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 7px;
+            color: #ddd;
+        }
+
+        @media (max-width: 600px) {
+
+            .edit-container {
+                width: 92%;
+                padding-top: 45px;
+            }
+
+            .edit-card {
+                padding: 25px;
+            }
+
+            .page-heading h1 {
+                font-size: 36px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="edit-page">
+
+    <nav class="navbar">
+
+        <div class="container nav-content">
+
+            <a
+                href="{% url 'home' %}"
+                class="logo"
+            >
+                PRIME<span>CUT</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="{% url 'dashboard' %}">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'appointment_management' %}">
+                        Appointments
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'barber_management' %}">
+                        Barbers
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'service_management' %}">
+                        Services
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <main class="edit-container">
+
+        <a
+            href="{% url 'service_management' %}"
+            class="back-link"
+        >
+            ← Back to Services
+        </a>
+
+
+        <div class="page-heading">
+
+            <span class="page-heading-label">
+                Prime Cut Administration
+            </span>
+
+            <h1>
+                Edit Service
+            </h1>
+
+            <p>
+                Update the details of this service.
+            </p>
+
+        </div>
+
+
+        {% if messages %}
+
+            <div class="messages-container">
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <section class="edit-card">
+
+            <form
+                method="POST"
+                action="{% url 'edit_service' service.id %}"
+            >
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Service Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ service.name }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        required
+                    >{{ service.description }}</textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="price">
+                        Price
+                    </label>
+
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        value="{{ service.price }}"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="duration">
+                        Duration in Minutes
+                    </label>
+
+                    <input
+                        type="number"
+                        id="duration"
+                        name="duration"
+                        value="{{ service.duration }}"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="status">
+                        Status
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                    >
+
+                        <option
+                            value="Active"
+                            {% if service.status == "Active" %}selected{% endif %}
+                        >
+                            Active
+                        </option>
+
+                        <option
+                            value="Inactive"
+                            {% if service.status == "Inactive" %}selected{% endif %}
+                        >
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="button-row">
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                    >
+                        Save Changes
+                    </button>
+
+                    <a
+                        href="{% url 'service_management' %}"
+                        class="cancel-button"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
+```

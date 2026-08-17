@@ -1,0 +1,587 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Account | Prime Cut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        /* =====================================
+           REGISTER PAGE
+        ===================================== */
+
+        .register-page {
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 50px 20px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #242424 0%,
+                    #0b0b0b 55%,
+                    #060606 100%
+                );
+
+        }
+
+
+        /* =====================================
+           REGISTER CARD
+        ===================================== */
+
+        .register-card {
+
+            width: 100%;
+            max-width: 500px;
+
+            padding: 45px;
+
+            background: #141414;
+
+            border: 1px solid #292929;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.55);
+
+        }
+
+
+        /* =====================================
+           BRAND
+        ===================================== */
+
+        .register-logo {
+
+            display: block;
+
+            margin-bottom: 35px;
+
+            color: #ffffff;
+
+            text-align: center;
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+            text-decoration: none;
+
+        }
+
+
+        .register-logo span {
+
+            color: #bdbdbd;
+
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .register-heading {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .register-label {
+
+            display: block;
+
+            margin-bottom: 12px;
+
+            color: #777777;
+
+            font-size: 11px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .register-heading h1 {
+
+            margin: 0 0 10px;
+
+            color: #ffffff;
+
+            font-size: 36px;
+
+            letter-spacing: -1px;
+
+        }
+
+
+        .register-heading p {
+
+            margin: 0;
+
+            color: #777777;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================
+           NON FIELD ERRORS
+        ===================================== */
+
+        .register-error {
+
+            padding: 13px 15px;
+
+            margin-bottom: 20px;
+
+            background: #241515;
+
+            border: 1px solid #432525;
+
+            border-radius: 6px;
+
+            color: #e8a0a0;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================
+           FORM
+        ===================================== */
+
+        .register-form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .register-form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #cccccc;
+
+            font-size: 13px;
+
+        }
+
+
+        .register-form-group input,
+
+        .register-form-group textarea,
+
+        .register-form-group select {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            background: #0c0c0c;
+
+            border: 1px solid #303030;
+
+            border-radius: 6px;
+
+            color: #ffffff;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.2s ease;
+
+        }
+
+
+        .register-form-group input:focus,
+
+        .register-form-group textarea:focus,
+
+        .register-form-group select:focus {
+
+            border-color: #666666;
+
+            background: #101010;
+
+        }
+
+
+        /* =====================================
+           FIELD ERRORS
+        ===================================== */
+
+        .register-field-error {
+
+            margin-top: 6px;
+
+            color: #e87878;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .register-field-error ul {
+
+            margin: 0;
+
+            padding-left: 18px;
+
+        }
+
+
+        /* =====================================
+           HELP TEXT
+        ===================================== */
+
+        .register-help {
+
+            margin-top: 6px;
+
+            color: #555555;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =====================================
+           BUTTON
+        ===================================== */
+
+        .register-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #ffffff;
+
+            color: #000000;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+        }
+
+
+        .register-button:hover {
+
+            background: #d4d4d4;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .register-footer {
+
+            margin-top: 28px;
+
+            padding-top: 22px;
+
+            border-top: 1px solid #292929;
+
+            text-align: center;
+
+            color: #777777;
+
+            font-size: 13px;
+
+        }
+
+
+        .register-footer a {
+
+            color: #ffffff;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+        }
+
+
+        .register-footer a:hover {
+
+            color: #bbbbbb;
+
+        }
+
+
+        /* =====================================
+           BACK HOME
+        ===================================== */
+
+        .register-back {
+
+            display: block;
+
+            margin-top: 22px;
+
+            color: #555555;
+
+            text-align: center;
+
+            font-size: 12px;
+
+            text-decoration: none;
+
+            transition: 0.2s ease;
+
+        }
+
+
+        .register-back:hover {
+
+            color: #ffffff;
+
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .register-page {
+
+                padding: 35px 15px;
+
+            }
+
+
+            .register-card {
+
+                padding: 35px 25px;
+
+            }
+
+
+            .register-heading h1 {
+
+                font-size: 32px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="register-page">
+
+
+        <div class="register-card">
+
+
+            <!-- BRAND -->
+
+            <a
+                href="{% url 'home' %}"
+                class="register-logo"
+            >
+                PRIME<span>CUT</span>
+            </a>
+
+
+
+            <!-- HEADER -->
+
+            <div class="register-heading">
+
+                <span class="register-label">
+                    Prime Cut Barbershop
+                </span>
+
+                <h1>
+                    Create Account
+                </h1>
+
+                <p>
+                    Create your Prime Cut account
+                    to book and manage appointments.
+                </p>
+
+            </div>
+
+
+
+            <!-- FORM ERRORS -->
+
+            {% if form.non_field_errors %}
+
+                <div class="register-error">
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                {% for field in form %}
+
+
+                    <div class="register-form-group">
+
+
+                        <label for="{{ field.id_for_label }}">
+
+                            {{ field.label }}
+
+                        </label>
+
+
+                        {{ field }}
+
+
+
+                        {% if field.errors %}
+
+                            <div class="register-field-error">
+
+                                {{ field.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+
+
+                        {% if field.help_text %}
+
+                            <div class="register-help">
+
+                                {{ field.help_text|safe }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+
+                <button
+                    type="submit"
+                    class="register-button"
+                >
+                    Create Account
+                </button>
+
+
+            </form>
+
+
+
+            <!-- LOGIN -->
+
+            <div class="register-footer">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+            </div>
+
+
+
+            <!-- HOME -->
+
+            <a
+                href="{% url 'home' %}"
+                class="register-back"
+            >
+                ← Back to Home
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1211 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Book Appointment | PrimeCut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        .booking-page {
+            min-height: calc(100vh - 75px);
+            padding: 75px 20px 100px;
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    #202020 0%,
+                    #0b0b0b 45%,
+                    #080808 100%
+                );
+        }
+
+
+        .booking-header {
+            max-width: 850px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+
+        .booking-label {
+            display: inline-block;
+
+            color: #d4af37;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 14px;
+        }
+
+
+        .booking-header h1 {
+            margin: 0 0 15px;
+
+            font-size: clamp(38px, 6vw, 60px);
+
+            line-height: 1;
+
+            letter-spacing: -2px;
+        }
+
+
+        .booking-header h1 span {
+            color: #d4af37;
+        }
+
+
+        .booking-header p {
+            max-width: 600px;
+
+            margin: auto;
+
+            color: #888;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+        }
+
+
+        .booking-container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+
+        .booking-card {
+            background: #141414;
+
+            border: 1px solid #292929;
+
+            border-radius: 12px;
+
+            padding: 42px;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45);
+        }
+
+
+        .booking-card-header {
+            padding-bottom: 25px;
+
+            margin-bottom: 30px;
+
+            border-bottom: 1px solid #292929;
+        }
+
+
+        .booking-card-header h2 {
+            margin: 0 0 7px;
+
+            font-size: 22px;
+        }
+
+
+        .booking-card-header p {
+            margin: 0;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        .booking-form {
+            width: 100%;
+        }
+
+
+        .booking-field {
+            margin-bottom: 24px;
+        }
+
+
+        .booking-field label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #ddd;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .booking-field select,
+        .booking-field input,
+        .booking-field textarea {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 15px 16px;
+
+            background: #0c0c0c;
+
+            color: #ffffff;
+
+            border: 1px solid #333;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .booking-field select {
+            cursor: pointer;
+        }
+
+
+        .booking-field select:focus,
+        .booking-field input:focus,
+        .booking-field textarea:focus {
+
+            border-color: #d4af37;
+
+            box-shadow:
+                0 0 0 2px rgba(212, 175, 55, 0.08);
+        }
+
+
+        .booking-field select:hover,
+        .booking-field input:hover {
+
+            border-color: #444;
+        }
+
+
+        .booking-field select option {
+
+            background: #111;
+
+            color: #ffffff;
+        }
+
+
+        .booking-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        .field-help {
+
+            display: block;
+
+            margin-top: 7px;
+
+            color: #666;
+
+            font-size: 12px;
+        }
+
+
+        .booking-error {
+
+            margin-top: 7px;
+
+            color: #ff6b6b;
+
+            font-size: 12px;
+        }
+
+
+        .form-error-box {
+
+            background: rgba(239, 68, 68, 0.08);
+
+            border: 1px solid rgba(239, 68, 68, 0.3);
+
+            color: #ff8a8a;
+
+            padding: 14px 16px;
+
+            border-radius: 6px;
+
+            margin-bottom: 25px;
+
+            font-size: 14px;
+        }
+
+
+        .booking-note {
+
+            display: flex;
+
+            gap: 12px;
+
+            align-items: flex-start;
+
+            margin-top: 8px;
+
+            margin-bottom: 25px;
+
+            padding: 15px;
+
+            background: #101010;
+
+            border: 1px solid #242424;
+
+            border-radius: 7px;
+        }
+
+
+        .booking-note-icon {
+
+            color: #d4af37;
+
+            font-size: 18px;
+
+            line-height: 1;
+        }
+
+
+        .booking-note p {
+
+            margin: 0;
+
+            color: #777;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        .booking-submit {
+
+            width: 100%;
+
+            padding: 16px 20px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #d4af37;
+
+            color: #111;
+
+            font-family: inherit;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+
+        .booking-submit:hover {
+
+            background: #f0cc58;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(212, 175, 55, 0.15);
+        }
+
+
+        .booking-submit:active {
+
+            transform: translateY(0);
+        }
+
+
+        .booking-back {
+
+            display: block;
+
+            width: fit-content;
+
+            margin: 25px auto 0;
+
+            color: #777;
+
+            font-size: 13px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .booking-back:hover {
+
+            color: #d4af37;
+        }
+
+
+        .booking-messages {
+
+            max-width: 900px;
+
+            margin: 0 auto 25px;
+        }
+
+
+        .booking-message {
+
+            padding: 13px 16px;
+
+            background: #151515;
+
+            border: 1px solid #303030;
+
+            border-radius: 6px;
+
+            color: #ddd;
+
+            font-size: 13px;
+        }
+
+
+        @media (max-width: 700px) {
+
+            .booking-page {
+
+                padding: 55px 15px 80px;
+            }
+
+
+            .booking-card {
+
+                padding: 25px 20px;
+            }
+
+
+            .booking-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+            }
+
+
+            .booking-header h1 {
+
+                font-size: 40px;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .booking-header h1 {
+
+                font-size: 34px;
+            }
+
+
+            .booking-header p {
+
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="container nav-content">
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            PRIME<span>CUT</span>
+        </a>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'home' %}#services">
+                    Services
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'home' %}#barbers">
+                    Barbers
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'my_appointments' %}">
+                    My Appointments
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'logout' %}">
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+
+<main class="booking-page">
+
+
+    <div class="booking-header">
+
+        <span class="booking-label">
+            PrimeCut Appointments
+        </span>
+
+
+        <h1>
+            Book Your
+            <span>Appointment.</span>
+        </h1>
+
+
+        <p>
+            Choose your preferred service, barber,
+            date and available time. We'll take
+            care of the rest.
+        </p>
+
+    </div>
+
+
+    {% if messages %}
+
+        <div class="booking-messages">
+
+            {% for message in messages %}
+
+                <div class="booking-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="booking-container">
+
+        <div class="booking-card">
+
+
+            <div class="booking-card-header">
+
+                <h2>
+                    Appointment Details
+                </h2>
+
+                <p>
+                    Select an available option for each field.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                class="booking-form"
+                id="appointment-form"
+            >
+
+                {% csrf_token %}
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="form-error-box">
+
+                        {% for error in form.non_field_errors %}
+
+                            {{ error }}
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- SERVICE -->
+
+                <div class="booking-field">
+
+                    <label for="{{ form.service.id_for_label }}">
+                        Service
+                    </label>
+
+                    {{ form.service }}
+
+                    {% if form.service.errors %}
+
+                        {% for error in form.service.errors %}
+
+                            <div class="booking-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BARBER -->
+
+                <div class="booking-field">
+
+                    <label for="{{ form.barber.id_for_label }}">
+                        Barber
+                    </label>
+
+                    {{ form.barber }}
+
+                    <span class="field-help">
+                        Select a barber to view their available schedules.
+                    </span>
+
+                    {% if form.barber.errors %}
+
+                        {% for error in form.barber.errors %}
+
+                            <div class="booking-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- SCHEDULE -->
+
+                <div class="booking-field">
+
+                    <label for="{{ form.schedule.id_for_label }}">
+                        Available Schedule
+                    </label>
+
+                    {{ form.schedule }}
+
+                    <span class="field-help">
+                        Available dates and working hours will appear here.
+                    </span>
+
+                    {% if form.schedule.errors %}
+
+                        {% for error in form.schedule.errors %}
+
+                            <div class="booking-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- DATE + TIME -->
+
+                <div class="booking-row">
+
+
+                    <div class="booking-field">
+
+                        <label for="{{ form.appointment_date.id_for_label }}">
+                            Appointment Date
+                        </label>
+
+                        {{ form.appointment_date }}
+
+                        {% if form.appointment_date.errors %}
+
+                            {% for error in form.appointment_date.errors %}
+
+                                <div class="booking-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="booking-field">
+
+                        <label for="{{ form.appointment_time.id_for_label }}">
+                            Available Time
+                        </label>
+
+                        {{ form.appointment_time }}
+
+                        <span class="field-help">
+                            Choose a time after selecting a schedule.
+                        </span>
+
+                        {% if form.appointment_time.errors %}
+
+                            {% for error in form.appointment_time.errors %}
+
+                                <div class="booking-error">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTE -->
+
+                <div class="booking-note">
+
+                    <div class="booking-note-icon">
+                        ✦
+                    </div>
+
+                    <p>
+                        Your appointment will initially be marked
+                        as <strong>Pending</strong>. The barbershop
+                        can then confirm your booking.
+                    </p>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="booking-submit"
+                >
+                    Confirm Appointment
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+        <a
+            href="{% url 'home' %}"
+            class="booking-back"
+        >
+            ← Back to PrimeCut
+        </a>
+
+
+    </div>
+
+</main>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const serviceSelect =
+            document.getElementById(
+                "id_service"
+            );
+
+        const barberSelect =
+            document.getElementById(
+                "id_barber"
+            );
+
+        const scheduleSelect =
+            document.getElementById(
+                "id_schedule"
+            );
+
+        const dateInput =
+            document.getElementById(
+                "id_appointment_date"
+            );
+
+        const timeSelect =
+            document.getElementById(
+                "id_appointment_time"
+            );
+
+
+        /* =================================================
+           INITIAL STATE
+        ================================================= */
+
+        if (scheduleSelect) {
+
+            scheduleSelect.innerHTML =
+                '<option value="">Select a barber first</option>';
+
+        }
+
+
+        if (timeSelect) {
+
+            timeSelect.innerHTML =
+                '<option value="">Select a schedule first</option>';
+
+        }
+
+
+        /* =================================================
+           BARBER → SCHEDULE
+        ================================================= */
+
+        if (barberSelect) {
+
+            barberSelect.addEventListener(
+                "change",
+                function () {
+
+                    const barberId =
+                        this.value;
+
+
+                    scheduleSelect.innerHTML =
+                        '<option value="">Loading schedules...</option>';
+
+
+                    timeSelect.innerHTML =
+                        '<option value="">Select a schedule first</option>';
+
+
+                    if (!barberId) {
+
+                        scheduleSelect.innerHTML =
+                            '<option value="">Select a barber first</option>';
+
+                        return;
+                    }
+
+
+                    fetch(
+                        "{% url 'get_barber_schedules' %}"
+                        + "?barber_id="
+                        + encodeURIComponent(barberId)
+                    )
+
+                    .then(
+                        response => {
+
+                            if (!response.ok) {
+
+                                throw new Error(
+                                    "Unable to load schedules."
+                                );
+
+                            }
+
+                            return response.json();
+
+                        }
+                    )
+
+                    .then(
+                        data => {
+
+                            scheduleSelect.innerHTML =
+                                '<option value="">Select a schedule</option>';
+
+
+                            if (
+                                !data.schedules ||
+                                data.schedules.length === 0
+                            ) {
+
+                                scheduleSelect.innerHTML =
+                                    '<option value="">No schedules available</option>';
+
+                                return;
+                            }
+
+
+                            data.schedules.forEach(
+                                schedule => {
+
+                                    const option =
+                                        document.createElement(
+                                            "option"
+                                        );
+
+
+                                    option.value =
+                                        schedule.id;
+
+
+                                    option.textContent =
+                                        schedule.label;
+
+
+                                    option.dataset.date =
+                                        schedule.date;
+
+
+                                    option.dataset.startTime =
+                                        schedule.start_time;
+
+
+                                    option.dataset.endTime =
+                                        schedule.end_time;
+
+
+                                    scheduleSelect.appendChild(
+                                        option
+                                    );
+
+                                }
+                            );
+
+                        }
+                    )
+
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "Schedule error:",
+                                error
+                            );
+
+                            scheduleSelect.innerHTML =
+                                '<option value="">Unable to load schedules</option>';
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           SCHEDULE → DATE + TIME
+        ================================================= */
+
+        if (scheduleSelect) {
+
+            scheduleSelect.addEventListener(
+                "change",
+                function () {
+
+                    const scheduleId =
+                        this.value;
+
+
+                    const selectedOption =
+                        this.options[
+                            this.selectedIndex
+                        ];
+
+
+                    timeSelect.innerHTML =
+                        '<option value="">Loading available times...</option>';
+
+
+                    if (!scheduleId) {
+
+                        if (dateInput) {
+
+                            dateInput.value = "";
+
+                        }
+
+                        timeSelect.innerHTML =
+                            '<option value="">Select a schedule first</option>';
+
+                        return;
+                    }
+
+
+                    /* -------------------------------------
+                       SET DATE AUTOMATICALLY
+                    ------------------------------------- */
+
+                    if (
+                        selectedOption &&
+                        selectedOption.dataset.date &&
+                        dateInput
+                    ) {
+
+                        dateInput.value =
+                            selectedOption.dataset.date;
+
+                    }
+
+
+                    loadAvailableTimes(
+                        scheduleId
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           LOAD AVAILABLE TIMES
+        ================================================= */
+
+        function loadAvailableTimes(
+            scheduleId
+        ) {
+
+            const barberId =
+                barberSelect
+                    ? barberSelect.value
+                    : "";
+
+
+            const appointmentDate =
+                dateInput
+                    ? dateInput.value
+                    : "";
+
+
+            if (
+                !barberId ||
+                !appointmentDate ||
+                !scheduleId
+            ) {
+
+                timeSelect.innerHTML =
+                    '<option value="">Select a schedule first</option>';
+
+                return;
+            }
+
+
+            timeSelect.innerHTML =
+                '<option value="">Loading available times...</option>';
+
+
+            fetch(
+                "{% url 'get_available_times' %}"
+                + "?barber_id="
+                + encodeURIComponent(barberId)
+                + "&date="
+                + encodeURIComponent(appointmentDate)
+                + "&schedule_id="
+                + encodeURIComponent(scheduleId)
+            )
+
+            .then(
+                response => {
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Unable to load available times."
+                        );
+
+                    }
+
+                    return response.json();
+
+                }
+            )
+
+            .then(
+                data => {
+
+                    timeSelect.innerHTML =
+                        '<option value="">Select an available time</option>';
+
+
+                    if (
+                        !data.times ||
+                        data.times.length === 0
+                    ) {
+
+                        timeSelect.innerHTML =
+                            '<option value="">No available times</option>';
+
+                        return;
+                    }
+
+
+                    data.times.forEach(
+                        slot => {
+
+                            const option =
+                                document.createElement(
+                                    "option"
+                                );
+
+
+                            option.value =
+                                slot.value;
+
+
+                            option.textContent =
+                                slot.label;
+
+
+                            timeSelect.appendChild(
+                                option
+                            );
+
+                        }
+                    );
+
+                }
+            )
+
+            .catch(
+                error => {
+
+                    console.error(
+                        "Time slot error:",
+                        error
+                    );
+
+                    timeSelect.innerHTML =
+                        '<option value="">Unable to load times</option>';
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           SERVICE CHANGE
+        ================================================= */
+
+        if (serviceSelect) {
+
+            serviceSelect.addEventListener(
+                "change",
+                function () {
+
+                    if (
+                        scheduleSelect &&
+                        scheduleSelect.value
+                    ) {
+
+                        loadAvailableTimes(
+                            scheduleSelect.value
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           DATE CHANGE
+        ================================================= */
+
+        if (dateInput) {
+
+            dateInput.addEventListener(
+                "change",
+                function () {
+
+                    if (
+                        scheduleSelect &&
+                        scheduleSelect.value
+                    ) {
+
+                        loadAvailableTimes(
+                            scheduleSelect.value
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

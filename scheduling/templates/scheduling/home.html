@@ -1,0 +1,942 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PrimeCut Barbershop</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+</head>
+
+
+<body class="home-page">
+
+
+    <!-- ==============================
+         NAVIGATION
+    =============================== -->
+
+    <nav class="navbar">
+
+        <div class="container nav-content">
+
+            <a
+                href="{% url 'home' %}"
+                class="logo"
+            >
+                PRIME<span>CUT</span>
+            </a>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#services">
+                        Services
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#barbers">
+                        Barbers
+                    </a>
+                </li>
+
+
+                {% if user.is_authenticated %}
+
+
+                    <!-- ==============================
+                         ADMIN NAVIGATION
+                    =============================== -->
+
+                    {% if user.is_staff %}
+
+                        <li>
+                            <a href="{% url 'admin_dashboard' %}">
+                                Dashboard
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="{% url 'appointment_management' %}">
+                                Appointments
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="{% url 'barber_management' %}">
+                                Barbers
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="{% url 'service_management' %}">
+                                Services
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="{% url 'schedule_management' %}">
+                                Schedules
+                            </a>
+                        </li>
+
+
+                    {% else %}
+
+
+                        <!-- ==============================
+                             CUSTOMER NAVIGATION
+                        =============================== -->
+
+                        <li>
+                            <a href="{% url 'my_appointments' %}">
+                                My Appointments
+                            </a>
+                        </li>
+
+
+                        <li>
+                            <a href="{% url 'book_appointment' %}">
+                                Book Appointment
+                            </a>
+                        </li>
+
+
+                    {% endif %}
+
+
+                    <!-- ==============================
+                         LOGOUT
+                    =============================== -->
+
+                    <li>
+                        <a href="{% url 'logout' %}">
+                            Logout
+                        </a>
+                    </li>
+
+
+                {% else %}
+
+
+                    <!-- ==============================
+                         GUEST NAVIGATION
+                    =============================== -->
+
+                    <li>
+                        <a href="{% url 'login' %}">
+                            Login
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="{% url 'register' %}"
+                            class="nav-button"
+                        >
+                            Register
+                        </a>
+                    </li>
+
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ==============================
+         DJANGO MESSAGES
+    =============================== -->
+
+    {% if messages %}
+
+        <div class="messages-container">
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- ==============================
+         HERO
+    =============================== -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    Premium Barbershop
+                </span>
+
+
+                <h1>
+
+                    Look Sharp.
+
+                    <br>
+
+                    <span>
+                        Feel Sharp.
+                    </span>
+
+                </h1>
+
+
+                <p>
+
+                    Welcome to PrimeCut Barbershop —
+                    professional grooming, experienced
+                    barbers and a simple appointment
+                    scheduling experience.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+
+                    {% if user.is_authenticated %}
+
+
+                        {% if user.is_staff %}
+
+
+                            <!-- ADMIN HERO BUTTONS -->
+
+                            <a
+                                href="{% url 'admin_dashboard' %}"
+                                class="btn btn-primary"
+                            >
+                                Admin Dashboard
+                            </a>
+
+
+                            <a
+                                href="{% url 'appointment_management' %}"
+                                class="btn btn-outline"
+                            >
+                                Manage Appointments
+                            </a>
+
+
+                        {% else %}
+
+
+                            <!-- CUSTOMER HERO BUTTONS -->
+
+                            <a
+                                href="{% url 'book_appointment' %}"
+                                class="btn btn-primary"
+                            >
+                                Book Appointment
+                            </a>
+
+
+                            <a
+                                href="{% url 'my_appointments' %}"
+                                class="btn btn-outline"
+                            >
+                                My Appointments
+                            </a>
+
+
+                        {% endif %}
+
+
+                    {% else %}
+
+
+                        <!-- GUEST HERO BUTTONS -->
+
+                        <a
+                            href="{% url 'register' %}"
+                            class="btn btn-primary"
+                        >
+                            Get Started
+                        </a>
+
+
+                        <a
+                            href="#services"
+                            class="btn btn-outline"
+                        >
+                            Explore Services
+                        </a>
+
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         LOGGED-IN WELCOME
+    =============================== -->
+
+    {% if user.is_authenticated %}
+
+        <section class="welcome-section">
+
+            <div class="container">
+
+                <div class="welcome-panel">
+
+
+                    <div>
+
+
+                        {% if user.is_staff %}
+
+
+                            <!-- ADMIN WELCOME -->
+
+                            <span class="welcome-label">
+                                PRIME CUT MANAGEMENT
+                            </span>
+
+
+                            <p>
+
+                                Welcome back,
+
+                                <strong>
+                                    {{ user.first_name|default:user.username }}
+                                </strong>
+
+                            </p>
+
+
+                        {% else %}
+
+
+                            <!-- CUSTOMER WELCOME -->
+
+                            <span class="welcome-label">
+                                CUSTOMER DASHBOARD
+                            </span>
+
+
+                            <p>
+
+                                Welcome back,
+
+                                <strong>
+                                    {{ user.first_name|default:user.username }}
+                                </strong>
+
+                            </p>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <div class="welcome-links">
+
+
+                        {% if user.is_staff %}
+
+
+                            <a
+                                href="{% url 'admin_dashboard' %}"
+                                class="small-button"
+                            >
+                                Admin Dashboard →
+                            </a>
+
+
+                            <a
+                                href="{% url 'appointment_management' %}"
+                                class="small-button"
+                            >
+                                Manage Appointments
+                            </a>
+
+
+                        {% else %}
+
+
+                            <a
+                                href="{% url 'book_appointment' %}"
+                                class="small-button"
+                            >
+                                + Book Appointment
+                            </a>
+
+
+                            <a
+                                href="{% url 'my_appointments' %}"
+                                class="small-button"
+                            >
+                                View Appointments
+                            </a>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+
+    <!-- ==============================
+         SERVICES
+    =============================== -->
+
+    <section
+        id="services"
+        class="home-section"
+    >
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <span>
+                    What We Offer
+                </span>
+
+
+                <h2>
+                    Our Services
+                </h2>
+
+
+                <p>
+
+                    Professional grooming services
+                    designed to keep you looking your best.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="services-grid">
+
+
+                {% if services %}
+
+
+                    {% for service in services %}
+
+
+                        <div class="service-card">
+
+
+                            <div class="service-icon">
+                                ✂
+                            </div>
+
+
+                            <h3>
+                                {{ service.name }}
+                            </h3>
+
+
+                            <p>
+                                {{ service.description }}
+                            </p>
+
+
+                            <div class="service-bottom">
+
+
+                                <div>
+
+                                    <div class="service-price">
+                                        ₦{{ service.price|floatformat:2 }}
+                                    </div>
+
+                                </div>
+
+
+                                <span class="service-duration">
+                                    {{ service.duration }} mins
+                                </span>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <div class="service-card empty-card">
+
+
+                        <div class="service-icon">
+                            ✂
+                        </div>
+
+
+                        <h3>
+                            Services Coming Soon
+                        </h3>
+
+
+                        <p>
+
+                            Our available services will
+                            appear here.
+
+                        </p>
+
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         BARBERS
+    =============================== -->
+
+    <section
+        id="barbers"
+        class="home-section barbers-section"
+    >
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <span>
+                    Meet The Team
+                </span>
+
+
+                <h2>
+                    Our Barbers
+                </h2>
+
+
+                <p>
+
+                    Skilled professionals ready to
+                    give you the perfect cut.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="barbers-grid">
+
+
+                {% if barbers %}
+
+
+                    {% for barber in barbers %}
+
+
+                        <div class="barber-card">
+
+
+                            <div class="barber-avatar">
+                                ✂
+                            </div>
+
+
+                            <h3>
+                                {{ barber.name }}
+                            </h3>
+
+
+                            {% if barber.specialization %}
+
+
+                                <p class="barber-specialization">
+                                    {{ barber.specialization }}
+                                </p>
+
+
+                            {% else %}
+
+
+                                <p class="barber-specialization">
+                                    Professional Barber
+                                </p>
+
+
+                            {% endif %}
+
+
+                            <span class="barber-status">
+                                {{ barber.status }}
+                            </span>
+
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <div class="barber-card empty-card">
+
+
+                        <div class="barber-avatar">
+                            ✂
+                        </div>
+
+
+                        <h3>
+                            Our Team
+                        </h3>
+
+
+                        <p class="barber-specialization">
+
+                            Our professional barbers
+                            will appear here.
+
+                        </p>
+
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         ABOUT
+    =============================== -->
+
+    <section class="home-section">
+
+        <div class="container">
+
+            <div class="about-grid">
+
+
+                <div class="about-content">
+
+
+                    <span class="about-label">
+                        About PrimeCut
+                    </span>
+
+
+                    <h2>
+
+                        More Than
+
+                        <br>
+
+                        Just A Haircut.
+
+                    </h2>
+
+
+                    <p>
+
+                        PrimeCut is a modern barbershop
+                        focused on quality grooming,
+                        professional service and a
+                        comfortable customer experience.
+
+                    </p>
+
+
+                    <p>
+
+                        Our scheduling system makes it easy
+                        for customers to choose a service,
+                        select their preferred barber,
+                        choose an available schedule and
+                        book an appointment.
+
+                    </p>
+
+
+                    {% if user.is_authenticated %}
+
+
+                        {% if user.is_staff %}
+
+
+                            <a
+                                href="{% url 'admin_dashboard' %}"
+                                class="btn btn-primary"
+                            >
+                                Go To Admin Dashboard
+                            </a>
+
+
+                        {% else %}
+
+
+                            <a
+                                href="{% url 'book_appointment' %}"
+                                class="btn btn-primary"
+                            >
+                                Book Your Appointment
+                            </a>
+
+
+                        {% endif %}
+
+
+                    {% else %}
+
+
+                        <a
+                            href="{% url 'register' %}"
+                            class="btn btn-primary"
+                        >
+                            Create Account
+                        </a>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <div class="about-box">
+
+
+                    <div class="about-box-content">
+
+
+                        <div class="about-icon">
+                            ✂
+                        </div>
+
+
+                        <h3>
+                            PRIME CUT
+                        </h3>
+
+
+                        <p>
+                            Precision • Style • Confidence
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         CALL TO ACTION
+    =============================== -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+
+            <span class="cta-label">
+                YOUR NEXT LOOK STARTS HERE
+            </span>
+
+
+            <h2>
+                Ready For A Fresh Cut?
+            </h2>
+
+
+            <p>
+
+                Book your appointment and let
+                PrimeCut take care of the rest.
+
+            </p>
+
+
+            {% if user.is_authenticated %}
+
+
+                {% if user.is_staff %}
+
+
+                    <a
+                        href="{% url 'admin_dashboard' %}"
+                        class="btn btn-primary"
+                    >
+                        Go To Dashboard
+                    </a>
+
+
+                {% else %}
+
+
+                    <a
+                        href="{% url 'book_appointment' %}"
+                        class="btn btn-primary"
+                    >
+                        Book Appointment
+                    </a>
+
+
+                {% endif %}
+
+
+            {% else %}
+
+
+                <a
+                    href="{% url 'register' %}"
+                    class="btn btn-primary"
+                >
+                    Get Started
+                </a>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+
+            <div class="footer-brand">
+                PRIME<span>CUT</span>
+            </div>
+
+
+            <p>
+
+                Professional grooming.
+                Simple scheduling.
+                Better experience.
+
+            </p>
+
+
+            <small>
+
+                © 2026 PrimeCut Barbershop.
+                All rights reserved.
+
+            </small>
+
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

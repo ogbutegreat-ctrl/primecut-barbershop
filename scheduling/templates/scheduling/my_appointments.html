@@ -1,0 +1,932 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Appointments | Prime Cut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        /* =====================================
+           PAGE
+        ===================================== */
+
+        .appointments-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #ffffff;
+        }
+
+
+        .appointments-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 0 100px;
+        }
+
+
+        /* =====================================
+           PAGE HEADER
+        ===================================== */
+
+        .appointments-header {
+            margin-bottom: 45px;
+        }
+
+
+        .appointments-label {
+            display: block;
+
+            color: #d4af37;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+        }
+
+
+        .appointments-header h1 {
+            margin: 0 0 15px;
+
+            font-size: clamp(40px, 6vw, 58px);
+
+            line-height: 1;
+
+            letter-spacing: -2px;
+        }
+
+
+        .appointments-header h1 span {
+            color: #d4af37;
+        }
+
+
+        .appointments-header p {
+            max-width: 650px;
+
+            margin: 0;
+
+            color: #888;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================
+           HEADER ACTIONS
+        ===================================== */
+
+        .appointments-actions {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+
+            padding-bottom: 25px;
+
+            border-bottom: 1px solid #242424;
+        }
+
+
+        .back-link {
+            color: #888;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .back-link:hover {
+            color: #d4af37;
+        }
+
+
+        .book-button {
+            display: inline-block;
+
+            padding: 12px 20px;
+
+            background: #d4af37;
+
+            color: #111;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            transition: 0.3s ease;
+        }
+
+
+        .book-button:hover {
+            background: #f0cc58;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================
+           APPOINTMENT LIST
+        ===================================== */
+
+        .appointment-list {
+            display: grid;
+
+            gap: 20px;
+        }
+
+
+        /* =====================================
+           APPOINTMENT CARD
+        ===================================== */
+
+        .appointment-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    #171717,
+                    #101010
+                );
+
+            border: 1px solid #292929;
+
+            border-radius: 10px;
+
+            padding: 28px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .appointment-card:hover {
+            transform: translateY(-3px);
+
+            border-color: #555;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.3);
+        }
+
+
+        /* =====================================
+           APPOINTMENT TOP
+        ===================================== */
+
+        .appointment-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            padding-bottom: 22px;
+
+            margin-bottom: 22px;
+
+            border-bottom: 1px solid #292929;
+        }
+
+
+        .service-info {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .service-icon-small {
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border: 1px solid #333;
+
+            border-radius: 50%;
+
+            background: #111;
+
+            font-size: 19px;
+        }
+
+
+        .appointment-label {
+            display: block;
+
+            color: #666;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 5px;
+        }
+
+
+        .appointment-service {
+            margin: 0;
+
+            color: #ffffff;
+
+            font-size: 22px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================
+           STATUS
+        ===================================== */
+
+        .status {
+            display: inline-block;
+
+            padding: 7px 13px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+        }
+
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.12);
+
+            color: #f59e0b;
+
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+
+        .status-confirmed {
+            background: rgba(34, 197, 94, 0.12);
+
+            color: #22c55e;
+
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+
+        .status-cancelled {
+            background: rgba(239, 68, 68, 0.12);
+
+            color: #ef4444;
+
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+
+        .status-completed {
+            background: rgba(56, 189, 248, 0.12);
+
+            color: #38bdf8;
+
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+
+        .status-default {
+            background: #222;
+
+            color: #aaa;
+
+            border: 1px solid #333;
+        }
+
+
+        /* =====================================
+           APPOINTMENT DETAILS
+        ===================================== */
+
+        .appointment-details {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .detail {
+            background: #0d0d0d;
+
+            border: 1px solid #202020;
+
+            border-radius: 6px;
+
+            padding: 16px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .detail:hover {
+            border-color: #333;
+        }
+
+
+        .detail-label {
+            display: block;
+
+            color: #666;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 7px;
+        }
+
+
+        .detail-value {
+            display: block;
+
+            color: #ddd;
+
+            font-size: 14px;
+
+            font-weight: 500;
+        }
+
+
+        /* =====================================
+           AMOUNT
+        ===================================== */
+
+        .amount-detail {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(212, 175, 55, 0.10),
+                    #0d0d0d
+                );
+
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+
+        .amount-detail .detail-label {
+            color: #9a8434;
+        }
+
+
+        .amount-value {
+            color: #d4af37;
+
+            font-size: 19px;
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================
+           EMPTY STATE
+        ===================================== */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 80px 30px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #151515,
+                    #101010
+                );
+
+            border: 1px solid #292929;
+
+            border-radius: 10px;
+        }
+
+
+        .empty-icon {
+            width: 70px;
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 25px;
+
+            border: 1px solid #333;
+
+            border-radius: 50%;
+
+            color: #d4af37;
+
+            font-size: 27px;
+        }
+
+
+        .empty-state h2 {
+            margin: 0 0 12px;
+
+            font-size: 27px;
+        }
+
+
+        .empty-state p {
+            max-width: 500px;
+
+            margin: 0 auto 30px;
+
+            color: #777;
+
+            line-height: 1.8;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 800px) {
+
+            .appointment-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .appointments-container {
+                padding-top: 50px;
+            }
+
+
+            .appointments-header h1 {
+                font-size: 38px;
+            }
+
+
+            .appointments-actions {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .appointment-top {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .appointment-details {
+                grid-template-columns: 1fr;
+            }
+
+
+            .appointment-card {
+                padding: 20px;
+            }
+
+
+            .service-info {
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="appointments-page">
+
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <nav class="navbar">
+
+        <div class="container nav-content">
+
+            <a
+                href="{% url 'home' %}"
+                class="logo"
+            >
+                PRIME<span>CUT</span>
+            </a>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{% url 'book_appointment' %}">
+                        Book Appointment
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{% url 'my_appointments' %}">
+                        My Appointments
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="appointments-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="appointments-header">
+
+            <span class="appointments-label">
+                Customer Dashboard
+            </span>
+
+
+            <h1>
+                My <span>Appointments.</span>
+            </h1>
+
+
+            <p>
+                Keep track of your upcoming and previous
+                appointments, selected services, barber,
+                schedule, amount and booking status.
+            </p>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="appointments-actions">
+
+            <a
+                href="{% url 'home' %}"
+                class="back-link"
+            >
+                ← Back to Home
+            </a>
+
+
+            <a
+                href="{% url 'book_appointment' %}"
+                class="book-button"
+            >
+                + Book Appointment
+            </a>
+
+        </div>
+
+
+        <!-- =====================================
+             APPOINTMENTS
+        ====================================== -->
+
+        {% if appointments %}
+
+            <div class="appointment-list">
+
+
+                {% for appointment in appointments %}
+
+
+                    <article class="appointment-card">
+
+
+                        <!-- TOP -->
+
+                        <div class="appointment-top">
+
+
+                            <div class="service-info">
+
+
+                                <div class="service-icon-small">
+                                    ✂
+                                </div>
+
+
+                                <div>
+
+                                    <span class="appointment-label">
+                                        Service
+                                    </span>
+
+
+                                    <h2 class="appointment-service">
+                                        {{ appointment.service.name }}
+                                    </h2>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- STATUS -->
+
+                            {% if appointment.status == "Pending" %}
+
+                                <span class="status status-pending">
+                                    Pending
+                                </span>
+
+
+                            {% elif appointment.status == "Confirmed" %}
+
+                                <span class="status status-confirmed">
+                                    Confirmed
+                                </span>
+
+
+                            {% elif appointment.status == "Cancelled" %}
+
+                                <span class="status status-cancelled">
+                                    Cancelled
+                                </span>
+
+
+                            {% elif appointment.status == "Completed" %}
+
+                                <span class="status status-completed">
+                                    Completed
+                                </span>
+
+
+                            {% else %}
+
+                                <span class="status status-default">
+                                    {{ appointment.status }}
+                                </span>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <!-- DETAILS -->
+
+                        <div class="appointment-details">
+
+
+                            <!-- BARBER -->
+
+                            <div class="detail">
+
+                                <span class="detail-label">
+                                    Barber
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ appointment.barber.name }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- DATE -->
+
+                            <div class="detail">
+
+                                <span class="detail-label">
+                                    Date
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ appointment.appointment_date|date:"d M Y" }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- TIME -->
+
+                            <div class="detail">
+
+                                <span class="detail-label">
+                                    Time
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ appointment.appointment_time|time:"h:i A" }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- DURATION -->
+
+                            <div class="detail">
+
+                                <span class="detail-label">
+                                    Duration
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ appointment.service.duration }} minutes
+                                </span>
+
+                            </div>
+
+
+                            <!-- AMOUNT -->
+
+                            <div class="detail amount-detail">
+
+                                <span class="detail-label">
+                                    Amount
+                                </span>
+
+                                <span class="detail-value amount-value">
+                                    ₦{{ appointment.service.price|floatformat:2 }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- BOOKED ON -->
+
+                            <div class="detail">
+
+                                <span class="detail-label">
+                                    Booked On
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ appointment.created_at|date:"d M Y, h:i A" }}
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- =====================================
+                 EMPTY STATE
+            ====================================== -->
+
+            <div class="empty-state">
+
+
+                <div class="empty-icon">
+                    ✂
+                </div>
+
+
+                <h2>
+                    No Appointments Yet
+                </h2>
+
+
+                <p>
+                    You haven't booked an appointment with
+                    Prime Cut yet. Choose your preferred
+                    service and barber and schedule your
+                    next fresh cut.
+                </p>
+
+
+                <a
+                    href="{% url 'book_appointment' %}"
+                    class="book-button"
+                >
+                    Book Your First Appointment
+                </a>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 Prime Cut Barbershop.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

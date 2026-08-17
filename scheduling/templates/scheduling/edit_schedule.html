@@ -1,0 +1,510 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Schedule | Prime Cut</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'scheduling/css/style.css' %}"
+    >
+
+    <style>
+
+        .management-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #ffffff;
+        }
+
+        .management-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 65px 0 100px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 28px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #fff;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 12px;
+            font-size: 48px;
+            letter-spacing: -1.5px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #808080;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .schedule-form-card {
+            padding: 30px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 10px;
+        }
+
+        .schedule-form-card h2 {
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        .form-subtitle {
+            margin: 0 0 28px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            background: #0d0d0d;
+            border: 1px solid #303030;
+            border-radius: 6px;
+            color: #fff;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #666;
+        }
+
+        .form-group select option {
+            background: #141414;
+            color: #fff;
+        }
+
+        .availability-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0 28px;
+        }
+
+        .availability-group input {
+            width: 17px;
+            height: 17px;
+            accent-color: #ffffff;
+            cursor: pointer;
+        }
+
+        .availability-group label {
+            margin: 0;
+            color: #aaa;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid #292929;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .save-button {
+            border: none;
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .save-button:hover {
+            background: #d5d5d5;
+        }
+
+        .cancel-button {
+            border: 1px solid #333;
+            background: transparent;
+            color: #ddd;
+        }
+
+        .cancel-button:hover {
+            background: #222;
+            border-color: #555;
+        }
+
+        .messages-container {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 7px;
+            color: #ddd;
+        }
+
+        @media (max-width: 600px) {
+
+            .management-container {
+                width: 92%;
+                padding-top: 45px;
+            }
+
+            .page-heading h1 {
+                font-size: 36px;
+            }
+
+            .schedule-form-card {
+                padding: 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .button {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="management-page">
+
+
+<nav class="navbar">
+
+    <div class="container nav-content">
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            PRIME<span>CUT</span>
+        </a>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'appointment_management' %}">
+                    Appointments
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'barber_management' %}">
+                    Barbers
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'service_management' %}">
+                    Services
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'schedule_management' %}">
+                    Schedules
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'logout' %}">
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+
+<main class="management-container">
+
+
+    <a
+        href="{% url 'schedule_management' %}"
+        class="back-link"
+    >
+        ← Back to Schedules
+    </a>
+
+
+    <div class="page-heading">
+
+        <span class="page-heading-label">
+            Prime Cut Administration
+        </span>
+
+        <h1>
+            Edit Schedule
+        </h1>
+
+        <p>
+            Update this barber's working date and hours.
+        </p>
+
+    </div>
+
+
+    {% if messages %}
+
+        <div class="messages-container">
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <section class="schedule-form-card">
+
+        <h2>
+            Schedule Details
+        </h2>
+
+        <p class="form-subtitle">
+            Make the necessary changes and save the schedule.
+        </p>
+
+
+        <form
+            method="POST"
+            action="{% url 'edit_schedule' schedule.id %}"
+        >
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label for="barber">
+                    Barber
+                </label>
+
+                <select
+                    id="barber"
+                    name="barber"
+                    required
+                >
+
+                    <option value="">
+                        Select a barber
+                    </option>
+
+                    {% for barber in barbers %}
+
+                        <option
+                            value="{{ barber.id }}"
+                            {% if barber.id == schedule.barber.id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ barber.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="date">
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    value="{{ schedule.date|date:'Y-m-d' }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="start_time">
+                        Start Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="start_time"
+                        name="start_time"
+                        value="{{ schedule.start_time|time:'H:i' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="end_time">
+                        End Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="end_time"
+                        name="end_time"
+                        value="{{ schedule.end_time|time:'H:i' }}"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <div class="availability-group">
+
+                <input
+                    type="checkbox"
+                    id="is_available"
+                    name="is_available"
+                    {% if schedule.is_available %}
+                        checked
+                    {% endif %}
+                >
+
+                <label for="is_available">
+                    Schedule is available for appointments
+                </label>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="button save-button"
+                >
+                    Save Changes
+                </button>
+
+                <a
+                    href="{% url 'schedule_management' %}"
+                    class="button cancel-button"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>
